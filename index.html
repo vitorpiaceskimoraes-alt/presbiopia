@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entendendo a Presbiopia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="accessibility-bar">
+    <span>Acessibilidade:</span>
+    <button onclick="alterarFonte(1)" aria-label="Aumentar texto">A+</button>
+    <button onclick="alterarFonte(-1)" aria-label="Diminuir texto">A-</button>
+  </header>
+
+  <main class="content">
+    <h1>O que é Presbiopia?</h1>
+    <p>A presbiopia é uma condição natural dos olhos associada ao envelhecimento, na qual a visão de perto fica embaçada.</p>
+    
+    <h2>Sintomas Comuns</h2>
+    <ul>
+      <li>Dificuldade para ler letras pequenas.</li>
+      <li>Necessidade de afastar objetos para enxergar melhor.</li>
+      <li>Cansaço visual ou dores de cabeça após leitura prolongada.</li>
+    </ul>
+  </main>
+
+  <script>
+    let tamanhoAtual = 100; // Porcentagem
+    function alterarFonte(fator) {
+      tamanhoAtual += fator * 10;
+      if (tamanhoAtual >= 90 && tamanhoAtual <= 160) {
+        document.body.style.fontSize = tamanhoAtual + '%';
+      }
+    }
+  </script>
+</body>
+</html>

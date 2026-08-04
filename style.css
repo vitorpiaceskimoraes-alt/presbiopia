@@ -1,0 +1,42 @@
+/* Configuração global focada em legibilidade */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 112.5%; /* Aprox. 18px base */
+  line-height: 1.6;
+  color: #111111; /* Contraste bem alto */
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 20px;
+}
+
+.accessibility-bar {
+  background-color: #004080;
+  color: #ffffff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.accessibility-bar button {
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 8px 16px;
+  border: 2px solid #ffffff;
+  background-color: #ffffff;
+  color: #004080;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  color: #003366;
+  margin-top: 1.5em;
+}
