@@ -3,37 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Entendendo a Presbiopia</title>
+  <title>Presbiopia Acessível</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="reading-guide"></div>
 
-  <header class="accessibility-bar">
-    <span>Acessibilidade:</span>
-    <button onclick="alterarFonte(1)" aria-label="Aumentar texto">A+</button>
-    <button onclick="alterarFonte(-1)" aria-label="Diminuir texto">A-</button>
+  <header class="accessibility-bar" aria-label="Controles de Acessibilidade">
+    <strong>Acessibilidade:</strong>
+    <button onclick="alterarFonte(1)" aria-label="Aumentar tamanho do texto">A+</button>
+    <button onclick="alterarFonte(-1)" aria-label="Diminuir tamanho do texto">A-</button>
+    <button onclick="alternarContraste()" aria-label="Alternar alto contraste">Alto Contraste</button>
+    <button onclick="alternarGuiaLeitura()" aria-label="Ativar ou desativar guia de leitura">Guia de Leitura</button>
+    <button onclick="lerPagina()" aria-label="Ouvir conteúdo da página">🔊 Ouvir Texto</button>
   </header>
 
-  <main class="content">
-    <h1>O que é Presbiopia?</h1>
-    <p>A presbiopia é uma condição natural dos olhos associada ao envelhecimento, na qual a visão de perto fica embaçada.</p>
-    
-    <h2>Sintomas Comuns</h2>
-    <ul>
-      <li>Dificuldade para ler letras pequenas.</li>
-      <li>Necessidade de afastar objetos para enxergar melhor.</li>
-      <li>Cansaço visual ou dores de cabeça após leitura prolongada.</li>
-    </ul>
+  <main class="page">
+    <section class="hero card">
+      <h1>Presbiopia: uma leitura mais clara e confortável</h1>
+      <p>
+        Este site foi pensado para oferecer informação de forma mais acessível, com seções organizadas, fonte ampliável, contraste reforçado e recursos que facilitam a leitura.
+      </p>
+
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a href="#oque-e">O que é</a>
+        <a href="#sintomas">Sintomas</a>
+        <a href="#cuidados">Cuidados</a>
+        <a href="#solucoes">Soluções</a>
+      </nav>
+    </section>
+
+    <section class="card" aria-labelledby="flashcards-title">
+      <h2 id="flashcards-title">Flashcards explicativos</h2>
+      <div class="flashcards-grid">
+        <article class="flashcard">
+          <h3>Como acontece?</h3>
+          <p>Com o tempo, o cristalino perde flexibilidade e torna mais difícil focar objetos próximos.</p>
+          <button class="flashcard-toggle" data-target="flash-1" aria-expanded="false">Ver mais</button>
+          <div class="flashcard-extra" id="flash-1" hidden>
+            <p>Essa mudança é natural e costuma aparecer a partir dos 40 anos.</p>
+          </div>
+        </article>
+
+        <article class="flashcard">
+          <h3>Quais sinais aparecem?</h3>
+          <p>Leitura cansativa, esforço para enxergar de perto e necessidade de afastar o material.</p>
+          <button class="flashcard-toggle" data-target="flash-2" aria-expanded="false">Ver mais</button>
+          <div class="flashcard-extra" id="flash-2" hidden>
+            <p>Esses sintomas podem piorar em ambientes com pouca luz ou em textos pequenos.</p>
+          </div>
+        </article>
+
+        <article class="flashcard">
+          <h3>O que ajuda no dia a dia?</h3>
+          <p>Boa iluminação, letras maiores e pausas curtas ajudam a reduzir o esforço visual.</p>
+          <button class="flashcard-toggle" data-target="flash-3" aria-expanded="false">Ver mais</button>
+          <div class="flashcard-extra" id="flash-3" hidden>
+            <p>Pequenas mudanças na rotina já fazem diferença para tornar a leitura mais confortável.</p>
+          </div>
+        </article>
+
+        <article class="flashcard">
+          <h3>Quando buscar orientação?</h3>
+          <p>Se a leitura estiver cada vez mais difícil, vale consultar um profissional de saúde ocular.</p>
+          <button class="flashcard-toggle" data-target="flash-4" aria-expanded="false">Ver mais</button>
+          <div class="flashcard-extra" id="flash-4" hidden>
+            <p>A avaliação pode indicar recursos visuais e cuidados mais adequados para cada caso.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="oque-e" class="card">
+      <h2>O que é a presbiopia?</h2>
+      <p>
+        A presbiopia é a dificuldade progressiva de focar objetos próximos, causada pela perda de flexibilidade do cristalino.
+      </p>
+    </section>
+
+    <section id="sintomas" class="card">
+      <h2>Sintomas mais comuns</h2>
+      <ul>
+        <li>Leitura cansativa e que exige esforço.</li>
+        <li>Necessidade de afastar livros e telas.</li>
+        <li>Visão enevoada ao olhar de perto.</li>
+      </ul>
+    </section>
+
+    <section id="cuidados" class="card">
+      <h2>Cuidados e estratégias</h2>
+      <ul>
+        <li>Usar iluminação adequada.</li>
+        <li>Aumentar a fonte em dispositivos e materiais impressos.</li>
+        <li>Realizar pausas durante a leitura prolongada.</li>
+      </ul>
+    </section>
+
+    <section id="solucoes" class="card">
+      <h2>Soluções de conforto visual</h2>
+      <p>
+        A combinação de texto maior, contraste mais forte e navegação simples torna a experiência mais adequada para pessoas que enfrentam esse tipo de dificuldade visual.
+      </p>
+    </section>
   </main>
 
-  <script>
-    let tamanhoAtual = 100; // Porcentagem
-    function alterarFonte(fator) {
-      tamanhoAtual += fator * 10;
-      if (tamanhoAtual >= 90 && tamanhoAtual <= 160) {
-        document.body.style.fontSize = tamanhoAtual + '%';
-      }
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
